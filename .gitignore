@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dataset and generated data (see README to regenerate)
+data/
+features/
+*.zip
+*.wav
+*.npy
+*.npz
+
+# Intermediate model artifacts
+*.keras
+*_savedmodel*/
+
+# STM32CubeIDE build output and generated vendor code
+stm32/Debug/
+stm32/Drivers/
+stm32/Middlewares/
+stm32/X-CUBE-AI/
+stm32/.ai/
+stm32/.settings/
+
+# Editors / OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,339 @@
+ST Edge AI Core v2.2.0-20266 2adc00962
+Created date          : 2026-08-26 18:42:20
+Parameters            : generate --target stm32l4 --name network -m <project>/models/id_06/tflite/baseline_autoencoder_fp32.tflite --compression none --verbosity 1 --workspace <tmp> --output <tmp>
+
+Exec/report summary (generate)
+-----------------------------------------------------------------------------------------------------------------
+model file         :   <project>/models\id_06\tflite\baseline_autoencoder_fp32.tflite   
+type               :   tflite                                                                                    
+c_name             :   network                                                                                   
+compression        :   none                                                                                      
+options            :   allocate-inputs, allocate-outputs                                                         
+optimization       :   balanced                                                                                  
+target/series      :   stm32l4                                                                                   
+workspace dir      :   <tmp>        
+output dir         :   <tmp>                                                
+model_fmt          :   float                                                                                     
+model_name         :   baseline_autoencoder_fp32                                                                 
+model_hash         :   0xcd2cd06d2a19ed52749de6f6a1176059                                                        
+params #           :   265,864 items (1038.53 KiB)                                                               
+-----------------------------------------------------------------------------------------------------------------
+input 1/1          :   'serving_default_input0', f32(1x640), 2.50 KBytes, activations                            
+output 1/1         :   'gemm_9', f32(1x640), 2.50 KBytes, activations                                            
+macc               :   266,896                                                                                   
+weights (ro)       :   1,063,456 B (1038.53 KiB) (1 segment)                                                     
+activations (rw)   :   3,072 B (3.00 KiB) (1 segment) *                                                          
+ram (total)        :   3,072 B (3.00 KiB) = 3,072 + 0 + 0                                                        
+-----------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - baseline_autoencoder_fp32
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+m_id   layer (type,original)                            oshape          param/size           macc                     connected to   | c_size              c_macc             c_type                         
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+0      serving_default_input0 (Input, )                 [b:1,c:640]                                                                  | +328,192(+100.0%)   +82,176(+100.0%)   Dense_/Nonlinearity_[0, 1]     
+       baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:640]   81,920/327,680                                               | -327,680(-100.0%)                      
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_0 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                        82,048           serving_default_input0   |                     -82,048(-100.0%)   
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_0_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_0   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+1      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:128]   16,384/65,536                                                | +512(+0.8%)         +16,640(+100.0%)   Dense_/Nonlinearity_[2, 3]     
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_1 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                        16,512                          nl_0_nl   |                     -16,512(-100.0%)   
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_1_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_1   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+2      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:128]   16,384/65,536                                                | +512(+0.8%)         +16,640(+100.0%)   Dense_/Nonlinearity_[4, 5]     
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_2 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                        16,512                          nl_1_nl   |                     -16,512(-100.0%)   
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_2_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_2   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+3      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:128]   16,384/65,536                                                | +512(+0.8%)         +16,640(+100.0%)   Dense_/Nonlinearity_[6, 7]     
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_3 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                        16,512                          nl_2_nl   |                     -16,512(-100.0%)   
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_3_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_3   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+4      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:8,c:128]     1,024/4,096                                                  | +32(+0.8%)          +1,040(+100.0%)    Dense_/Nonlinearity_[8, 9]     
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:8]           8/32                                                         | -32(-100.0%)                           
+       gemm_4 (Gemm, FULLY_CONNECTED)                   [b:1,c:8]                           1,032                          nl_3_nl   |                     -1,032(-100.0%)    
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_4_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:8]                               8                           gemm_4   |                     -8(-100.0%)        
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+5      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:8]     1,024/4,096                                                  | +512(+12.5%)        +1,280(+100.0%)    Dense_/Nonlinearity_[10, 11]   
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_5 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                         1,152                          nl_4_nl   |                     -1,152(-100.0%)    
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_5_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_5   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+6      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:128]   16,384/65,536                                                | +512(+0.8%)         +16,640(+100.0%)   Dense_/Nonlinearity_[12, 13]   
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_6 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                        16,512                          nl_5_nl   |                     -16,512(-100.0%)   
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_6_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_6   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+7      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:128]   16,384/65,536                                                | +512(+0.8%)         +16,640(+100.0%)   Dense_/Nonlinearity_[14, 15]   
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_7 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                        16,512                          nl_6_nl   |                     -16,512(-100.0%)   
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_7_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_7   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+8      baseline_autoencod..norm_mul_1 (Placeholder, )   [b:128,c:128]   16,384/65,536                                                | +512(+0.8%)         +16,640(+100.0%)   Dense_/Nonlinearity_[16, 17]   
+       baseline_autoencod..norm_add_1 (Placeholder, )   [b:128]         128/512                                                      | -512(-100.0%)                          
+       gemm_8 (Gemm, FULLY_CONNECTED)                   [b:1,c:128]                        16,512                          nl_7_nl   |                     -16,512(-100.0%)   
+                                                                                                    baseline_autoencod..norm_mul_1   | 
+                                                                                                    baseline_autoencod..norm_add_1   | 
+       nl_8_nl (Nonlinearity, FULLY_CONNECTED)          [b:1,c:128]                           128                           gemm_8   |                     -128(-100.0%)      
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+9      baseline_autoencod..t_1_MatMul (Placeholder, )   [b:640,c:128]   81,920/327,680                                               | +2,560(+0.8%)       +82,560(+100.0%)   Dense_[o][18]                  
+       baseline_autoencod.._1_BiasAdd (Placeholder, )   [b:640]         640/2,560                                                    | -2,560(-100.0%)                        
+       gemm_9 (Gemm, FULLY_CONNECTED)                   [b:1,c:640]                        82,560                          nl_8_nl   |                     -82,560(-100.0%)   
+                                                                                                    baseline_autoencod..t_1_MatMul   | 
+                                                                                                    baseline_autoencod.._1_BiasAdd   | 
+------ ------------------------------------------------ --------------- ---------------- -------- -------------------------------- --- ------------------- ------------------ ------------------------------ 
+model/c-model: macc=266,896/266,896  weights=1,063,456/1,063,456  activations=--/3,072 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : baseline_autoencoder_fp32
+c-name                : network
+c-node #              : 19
+c-array #             : 40
+activations size      : 3072 (1 segment)
+weights size          : 1063456 (1 segment)
+macc                  : 266896
+inputs                : ['serving_default_input0_output']
+outputs               : ['gemm_9_output']
+
+C-Arrays (40)
+------ ------------------------------- -------------- ------------------------- ------------- --------- 
+c_id   name (*_array)                  item/size      domain/mem-pool           c-type        comment   
+------ ------------------------------- -------------- ------------------------- ------------- --------- 
+0      gemm_0_bias                     128/512        weights/weights           const float             
+1      gemm_0_output                   128/512        activations/**default**   float                   
+2      gemm_0_weights                  81920/327680   weights/weights           const float             
+3      gemm_1_bias                     128/512        weights/weights           const float             
+4      gemm_1_output                   128/512        activations/**default**   float                   
+5      gemm_1_weights                  16384/65536    weights/weights           const float             
+6      gemm_2_bias                     128/512        weights/weights           const float             
+7      gemm_2_output                   128/512        activations/**default**   float                   
+8      gemm_2_weights                  16384/65536    weights/weights           const float             
+9      gemm_3_bias                     128/512        weights/weights           const float             
+10     gemm_3_output                   128/512        activations/**default**   float                   
+11     gemm_3_weights                  16384/65536    weights/weights           const float             
+12     gemm_4_bias                     8/32           weights/weights           const float             
+13     gemm_4_output                   8/32           activations/**default**   float                   
+14     gemm_4_weights                  1024/4096      weights/weights           const float             
+15     gemm_5_bias                     128/512        weights/weights           const float             
+16     gemm_5_output                   128/512        activations/**default**   float                   
+17     gemm_5_weights                  1024/4096      weights/weights           const float             
+18     gemm_6_bias                     128/512        weights/weights           const float             
+19     gemm_6_output                   128/512        activations/**default**   float                   
+20     gemm_6_weights                  16384/65536    weights/weights           const float             
+21     gemm_7_bias                     128/512        weights/weights           const float             
+22     gemm_7_output                   128/512        activations/**default**   float                   
+23     gemm_7_weights                  16384/65536    weights/weights           const float             
+24     gemm_8_bias                     128/512        weights/weights           const float             
+25     gemm_8_output                   128/512        activations/**default**   float                   
+26     gemm_8_weights                  16384/65536    weights/weights           const float             
+27     gemm_9_bias                     640/2560       weights/weights           const float             
+28     gemm_9_output                   640/2560       activations/**default**   float         /output   
+29     gemm_9_weights                  81920/327680   weights/weights           const float             
+30     nl_0_nl_output                  128/512        activations/**default**   float                   
+31     nl_1_nl_output                  128/512        activations/**default**   float                   
+32     nl_2_nl_output                  128/512        activations/**default**   float                   
+33     nl_3_nl_output                  128/512        activations/**default**   float                   
+34     nl_4_nl_output                  8/32           activations/**default**   float                   
+35     nl_5_nl_output                  128/512        activations/**default**   float                   
+36     nl_6_nl_output                  128/512        activations/**default**   float                   
+37     nl_7_nl_output                  128/512        activations/**default**   float                   
+38     nl_8_nl_output                  128/512        activations/**default**   float                   
+39     serving_default_input0_output   640/2560       activations/**default**   float         /input    
+------ ------------------------------- -------------- ------------------------- ------------- --------- 
+
+C-Layers (19)
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+c_id   name (*_layer)   id   layer_type      macc    rom      tensors                            shape (array id)    
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+0      gemm_0           0    Dense           82048   328192   I: serving_default_input0_output   f32(1x640) (39)     
+                                                              W: gemm_0_weights                  f32(128x640) (2)    
+                                                              W: gemm_0_bias                     f32(128) (0)        
+                                                              O: gemm_0_output                   f32(1x128) (1)      
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+1      nl_0_nl          0    Nonlinearity    128     0        I: gemm_0_output                   f32(1x128) (1)      
+                                                              O: nl_0_nl_output                  f32(1x128) (30)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+2      gemm_1           1    Dense           16512   66048    I: nl_0_nl_output                  f32(1x128) (30)     
+                                                              W: gemm_1_weights                  f32(128x128) (5)    
+                                                              W: gemm_1_bias                     f32(128) (3)        
+                                                              O: gemm_1_output                   f32(1x128) (4)      
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+3      nl_1_nl          1    Nonlinearity    128     0        I: gemm_1_output                   f32(1x128) (4)      
+                                                              O: nl_1_nl_output                  f32(1x128) (31)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+4      gemm_2           2    Dense           16512   66048    I: nl_1_nl_output                  f32(1x128) (31)     
+                                                              W: gemm_2_weights                  f32(128x128) (8)    
+                                                              W: gemm_2_bias                     f32(128) (6)        
+                                                              O: gemm_2_output                   f32(1x128) (7)      
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+5      nl_2_nl          2    Nonlinearity    128     0        I: gemm_2_output                   f32(1x128) (7)      
+                                                              O: nl_2_nl_output                  f32(1x128) (32)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+6      gemm_3           3    Dense           16512   66048    I: nl_2_nl_output                  f32(1x128) (32)     
+                                                              W: gemm_3_weights                  f32(128x128) (11)   
+                                                              W: gemm_3_bias                     f32(128) (9)        
+                                                              O: gemm_3_output                   f32(1x128) (10)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+7      nl_3_nl          3    Nonlinearity    128     0        I: gemm_3_output                   f32(1x128) (10)     
+                                                              O: nl_3_nl_output                  f32(1x128) (33)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+8      gemm_4           4    Dense           1032    4128     I: nl_3_nl_output                  f32(1x128) (33)     
+                                                              W: gemm_4_weights                  f32(8x128) (14)     
+                                                              W: gemm_4_bias                     f32(8) (12)         
+                                                              O: gemm_4_output                   f32(1x8) (13)       
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+9      nl_4_nl          4    Nonlinearity    8       0        I: gemm_4_output                   f32(1x8) (13)       
+                                                              O: nl_4_nl_output                  f32(1x8) (34)       
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+10     gemm_5           5    Dense           1152    4608     I: nl_4_nl_output                  f32(1x8) (34)       
+                                                              W: gemm_5_weights                  f32(128x8) (17)     
+                                                              W: gemm_5_bias                     f32(128) (15)       
+                                                              O: gemm_5_output                   f32(1x128) (16)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+11     nl_5_nl          5    Nonlinearity    128     0        I: gemm_5_output                   f32(1x128) (16)     
+                                                              O: nl_5_nl_output                  f32(1x128) (35)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+12     gemm_6           6    Dense           16512   66048    I: nl_5_nl_output                  f32(1x128) (35)     
+                                                              W: gemm_6_weights                  f32(128x128) (20)   
+                                                              W: gemm_6_bias                     f32(128) (18)       
+                                                              O: gemm_6_output                   f32(1x128) (19)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+13     nl_6_nl          6    Nonlinearity    128     0        I: gemm_6_output                   f32(1x128) (19)     
+                                                              O: nl_6_nl_output                  f32(1x128) (36)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+14     gemm_7           7    Dense           16512   66048    I: nl_6_nl_output                  f32(1x128) (36)     
+                                                              W: gemm_7_weights                  f32(128x128) (23)   
+                                                              W: gemm_7_bias                     f32(128) (21)       
+                                                              O: gemm_7_output                   f32(1x128) (22)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+15     nl_7_nl          7    Nonlinearity    128     0        I: gemm_7_output                   f32(1x128) (22)     
+                                                              O: nl_7_nl_output                  f32(1x128) (37)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+16     gemm_8           8    Dense           16512   66048    I: nl_7_nl_output                  f32(1x128) (37)     
+                                                              W: gemm_8_weights                  f32(128x128) (26)   
+                                                              W: gemm_8_bias                     f32(128) (24)       
+                                                              O: gemm_8_output                   f32(1x128) (25)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+17     nl_8_nl          8    Nonlinearity    128     0        I: gemm_8_output                   f32(1x128) (25)     
+                                                              O: nl_8_nl_output                  f32(1x128) (38)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+18     gemm_9           9    Dense           82560   330240   I: nl_8_nl_output                  f32(1x128) (38)     
+                                                              W: gemm_9_weights                  f32(640x128) (29)   
+                                                              W: gemm_9_bias                     f32(640) (27)       
+                                                              O: gemm_9_output                   f32(1x640) (28)     
+------ ---------------- ---- --------------- ------- -------- ---------------------------------- ------------------- 
+
+
+
+Number of operations per c-layer
+------- ------ ------------------------ --------- -------------- 
+c_id    m_id   name (type)                    #op           type 
+------- ------ ------------------------ --------- -------------- 
+0       0      gemm_0 (Dense)              82,048   smul_f32_f32 
+1       0      nl_0_nl (Nonlinearity)         128     op_f32_f32 
+2       1      gemm_1 (Dense)              16,512   smul_f32_f32 
+3       1      nl_1_nl (Nonlinearity)         128     op_f32_f32 
+4       2      gemm_2 (Dense)              16,512   smul_f32_f32 
+5       2      nl_2_nl (Nonlinearity)         128     op_f32_f32 
+6       3      gemm_3 (Dense)              16,512   smul_f32_f32 
+7       3      nl_3_nl (Nonlinearity)         128     op_f32_f32 
+8       4      gemm_4 (Dense)               1,032   smul_f32_f32 
+9       4      nl_4_nl (Nonlinearity)           8     op_f32_f32 
+10      5      gemm_5 (Dense)               1,152   smul_f32_f32 
+11      5      nl_5_nl (Nonlinearity)         128     op_f32_f32 
+12      6      gemm_6 (Dense)              16,512   smul_f32_f32 
+13      6      nl_6_nl (Nonlinearity)         128     op_f32_f32 
+14      7      gemm_7 (Dense)              16,512   smul_f32_f32 
+15      7      nl_7_nl (Nonlinearity)         128     op_f32_f32 
+16      8      gemm_8 (Dense)              16,512   smul_f32_f32 
+17      8      nl_8_nl (Nonlinearity)         128     op_f32_f32 
+18      9      gemm_9 (Dense)              82,560   smul_f32_f32 
+------- ------ ------------------------ --------- -------------- 
+total                                     266,896 
+
+Number of operation types
+---------------- --------- ----------- 
+operation type           #           % 
+---------------- --------- ----------- 
+smul_f32_f32       265,864       99.6% 
+op_f32_f32           1,032        0.4% 
+
+Complexity report (model)
+------ ------------------------------------------ ------------------------- ------------------------- ---------- 
+m_id   name                                       c_macc                    c_rom                     c_id       
+------ ------------------------------------------ ------------------------- ------------------------- ---------- 
+0      serving_default_input0                     |||||||||||||||   30.8%   |||||||||||||||   30.9%   [0, 1]     
+1      baseline_autoencoder_1_enc_b..norm_mul_1   ||||               6.2%   ||||               6.2%   [2, 3]     
+2      baseline_autoencoder_1_enc_b..norm_mul_1   ||||               6.2%   ||||               6.2%   [4, 5]     
+3      baseline_autoencoder_1_enc_b..norm_mul_1   ||||               6.2%   ||||               6.2%   [6, 7]     
+4      baseline_autoencoder_1_bottl..norm_mul_1   |                  0.4%   |                  0.4%   [8, 9]     
+5      baseline_autoencoder_1_dec_b..norm_mul_1   |                  0.5%   |                  0.4%   [10, 11]   
+6      baseline_autoencoder_1_dec_b..norm_mul_1   ||||               6.2%   ||||               6.2%   [12, 13]   
+7      baseline_autoencoder_1_dec_b..norm_mul_1   ||||               6.2%   ||||               6.2%   [14, 15]   
+8      baseline_autoencoder_1_dec_b..norm_mul_1   ||||               6.2%   ||||               6.2%   [16, 17]   
+9      baseline_autoencoder_1_output_1_MatMul     ||||||||||||||||  30.9%   ||||||||||||||||  31.1%   [18]       
+------ ------------------------------------------ ------------------------- ------------------------- ---------- 
+macc=266,896 weights=1,063,456 act=3,072 ram_io=0
+ 
+ Requested memory size by section - "stm32l4" target
+ ------------------------------ ------- ----------- ------- ------- 
+ module                            text      rodata    data     bss 
+ ------------------------------ ------- ----------- ------- ------- 
+ NetworkRuntime1020_CM4_GCC.a     6,452           0       0       0 
+ network.o                        1,020         152   4,972     224 
+ network_data.o                      48          16      88       0 
+ lib (toolchain)*                     0           0       0       0 
+ ------------------------------ ------- ----------- ------- ------- 
+ RT total**                       7,520         168   5,060     224 
+ ------------------------------ ------- ----------- ------- ------- 
+ weights                              0   1,063,456       0       0 
+ activations                          0           0       0   3,072 
+ io                                   0           0       0       0 
+ ------------------------------ ------- ----------- ------- ------- 
+ TOTAL                            7,520   1,063,624   5,060   3,296 
+ ------------------------------ ------- ----------- ------- ------- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32l4" target
+  --------------------------------------------------
+               FLASH (ro)     %*   RAM (rw)       % 
+  --------------------------------------------------
+  RT total         12,748   1.2%      5,284   63.2% 
+  --------------------------------------------------
+  TOTAL         1,076,204             8,356         
+  --------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+------------------------------------------------------------------ 
+<tmp>   
+<tmp>   
+<tmp>          
+<tmp>          
+<tmp>        
+<tmp>               
+<tmp>               

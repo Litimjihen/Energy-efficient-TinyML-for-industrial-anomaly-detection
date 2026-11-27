@@ -1,0 +1,10 @@
+model,precision,params,tflite_bytes,st_flash_bytes,st_ram_bytes,auc,f1_a,f1_b,meets_constraint
+baseline_autoencoder_fp32,fp32,269992,1070264,1076204,8356,0.9457,0.8416,0.9086,reference
+baseline_autoencoder_int8_full,int8,269992,318664,291007,11920,0.9439,0.8392,0.9082,yes
+pruned50_structured,fp32,110760,440936,,,0.9542,0.8567,0.9159,yes
+pruned50_int8_full,int8,110760,147064,,,0.9493,0.8530,0.9147,yes
+pruned70_structured,fp32,60112,241672,,,0.9519,0.8609,0.8972,yes
+pruned70_int8_full,int8,60112,91632,,,0.9502,0.8596,0.8983,yes
+kd38,fp32,60112,241500,248196,7996,0.9555,0.8761,0.9006,yes
+kd38_int8_full,int8,60112,91424,78279,11652,0.9533,0.8736,0.8995,yes
+scratch38,fp32,60112,241500,,,0.9591,0.8584,0.9152,yes

@@ -1,0 +1,42 @@
+Third-party notice — stm32/
+===========================
+
+The files in this directory are NOT covered by the MIT licence in the root
+LICENSE file.
+
+STM32CubeMX-generated files
+---------------------------
+  Core/Src/main.c
+  Core/Inc/main.h
+  STM32L4R5ZITXP_FLASH.ld
+
+These were produced by STMicroelectronics' STM32CubeMX code generator and
+carry an "Copyright (c) STMicroelectronics. All rights reserved." header.
+They remain subject to STMicroelectronics' own licence terms, as distributed
+with STM32CubeMX, and are reproduced here with their copyright notices intact.
+
+The sections of main.c between the generator's `USER CODE BEGIN` and
+`USER CODE END` markers are the application code written for this project.
+Those sections, and those only, are offered under the root MIT licence.
+
+Project configuration
+---------------------
+  STM32.ioc
+
+The STM32CubeMX project configuration authored for this project. MIT, as per
+the root LICENSE.
+
+Tool output
+-----------
+  reports/network_generate_report.txt
+
+Output of ST Edge AI Core / X-CUBE-AI `analyze` for the model in this
+repository, included as a record of the reported memory figures.
+
+Not redistributed here
+----------------------
+STMicroelectronics' HAL and CMSIS drivers, the X-CUBE-AI runtime library and
+the generated network sources (network.c, network_data.c and related) are
+deliberately excluded from this repository. Regenerate them locally by opening
+STM32.ioc in STM32CubeMX with the X-CUBE-AI expansion pack installed and
+loading one of the .tflite models from models/id_06/tflite/.

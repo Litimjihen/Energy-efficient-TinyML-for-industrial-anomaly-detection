@@ -1,0 +1,12 @@
+{
+  "machine_id": "id_06",
+  "config": "n_mels=128, bottleneck=8 (selected baseline)",
+  "n_params": 269992,
+  "target_params_embedded": 50000,
+  "compression_ratio_needed": 5.39984,
+  "aggregation_method": "mean",
+  "auc_roc_fp32": 0.9457101838269717,
+  "n_epochs_trained": 28,
+  "final_train_loss": 0.07483958452939987,
+  "final_val_loss": 0.09381574392318726
+}

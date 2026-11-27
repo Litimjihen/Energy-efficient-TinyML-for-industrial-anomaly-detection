@@ -1,0 +1,8 @@
+# Versions used for the reported results (Python 3.11, Windows 10)
+tensorflow==2.21.0
+keras==3.14.0
+numpy==2.4.4
+scikit-learn==1.8.0
+librosa==0.11.0
+soundfile==0.13.1
+matplotlib==3.10.9
